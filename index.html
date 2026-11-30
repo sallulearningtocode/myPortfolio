@@ -1,407 +1,754 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Salman Khan | Software Developer</title>
-<style>
-  :root {
-    --bg: #0b0f14;
-    --surface: #121821;
-    --surface-2: #18212c;
-    --text: #e6edf3;
-    --muted: #9aa7b4;
-    --accent: #14b8a6;
-    --accent-soft: rgba(20, 184, 166, 0.12);
-    --border: #22303d;
-    --nav-bg: rgba(11, 15, 20, 0.85);
-  }
-  html[data-theme="light"] {
-    --bg: #f7f9fb;
-    --surface: #ffffff;
-    --surface-2: #eef2f6;
-    --text: #0f1720;
-    --muted: #5b6876;
-    --accent: #0d9488;
-    --accent-soft: rgba(13, 148, 136, 0.1);
-    --border: #d9e1e8;
-    --nav-bg: rgba(247, 249, 251, 0.9);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.6;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  section { padding: 96px 0; border-top: 1px solid var(--border); }
-  h1, h2, h3 { line-height: 1.25; }
-  h2 { font-size: 2rem; margin-bottom: 8px; }
-  .eyebrow { color: var(--accent); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
-  .section-sub { color: var(--muted); margin-bottom: 40px; max-width: 640px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Salman Khan | Software Developer</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-2: #18212c;
+      --text: #e6edf3;
+      --muted: #9aa7b4;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.12);
+      --border: #22303d;
+      --nav-bg: rgba(11, 15, 20, 0.85);
+    }
 
-  /* Nav */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-    background: var(--nav-bg);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-    padding-top: env(safe-area-inset-top, 0px);
-  }
-  nav .container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
-  .logo { font-weight: 700; color: var(--text); }
-  .logo span { color: var(--accent); }
-  .nav-links { display: flex; gap: 22px; list-style: none; }
-  .nav-links a { color: var(--muted); font-size: 0.95rem; }
-  .nav-links a:hover { color: var(--text); text-decoration: none; }
+    html[data-theme="light"] {
+      --bg: #f7f9fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --text: #0f1720;
+      --muted: #5b6876;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.1);
+      --border: #d9e1e8;
+      --nav-bg: rgba(247, 249, 251, 0.9);
+    }
 
-  /* Theme toggle */
-  .theme-toggle {
-    width: 64px; height: 34px; flex-shrink: 0; margin-left: 16px;
-    border-radius: 999px; border: 1px solid var(--border);
-    background: var(--surface-2); cursor: pointer; padding: 0;
-    position: relative; transition: border-color 0.3s, background 0.3s;
-  }
-  .theme-toggle:hover { border-color: var(--accent); }
-  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .theme-toggle .knob {
-    position: absolute; top: 3px; left: 3px;
-    width: 26px; height: 26px; border-radius: 50%;
-    background: var(--accent); display: flex; align-items: center; justify-content: center;
-    font-size: 14px; line-height: 1;
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  }
-  html[data-theme="light"] .theme-toggle .knob { transform: translateX(30px); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* Hero */
-  .hero { min-height: 100vh; display: flex; align-items: center; border-top: none; padding-top: 120px; }
-  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
-  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 12px 0 8px; }
-  .hero .role { font-size: 1.3rem; color: var(--accent); margin-bottom: 20px; }
-  .hero p.intro { color: var(--muted); max-width: 560px; margin-bottom: 32px; }
-  .btn {
-    display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600;
-    border: 1px solid var(--accent); margin-right: 12px; margin-bottom: 12px;
-  }
-  .btn-primary { background: var(--accent); color: #04110f; }
-  .btn-primary:hover { text-decoration: none; opacity: 0.9; }
-  .btn-outline { color: var(--accent); }
-  .btn-outline:hover { background: var(--accent-soft); text-decoration: none; }
-  .photo {
-    width: 100%; aspect-ratio: 1 / 1; max-width: 340px; justify-self: center;
-    border-radius: 24px; border: 2px dashed var(--accent);
-    background: var(--surface);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--muted); text-align: center; padding: 24px;
-  }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
 
-  /* About */
-  .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
-  .about-grid p { color: var(--muted); margin-bottom: 16px; }
-  .facts { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-  .facts h3 { font-size: 1rem; margin-bottom: 14px; }
-  .facts ul { list-style: none; }
-  .facts li { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 0.95rem; }
-  .facts li:last-child { border-bottom: none; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .chip {
-    background: var(--accent-soft); color: var(--accent);
-    padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 500;
-  }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
 
-  /* Experience */
-  .timeline { border-left: 2px solid var(--border); padding-left: 28px; margin-left: 8px; }
-  .job { position: relative; margin-bottom: 40px; }
-  .job::before {
-    content: ""; position: absolute; left: -36px; top: 6px;
-    width: 14px; height: 14px; border-radius: 50%;
-    background: var(--accent); box-shadow: 0 0 0 4px var(--bg);
-  }
-  .job h3 { font-size: 1.2rem; }
-  .job .meta { color: var(--accent); font-size: 0.9rem; margin-bottom: 12px; }
-  .job ul { color: var(--muted); padding-left: 20px; }
-  .job li { margin-bottom: 6px; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
 
-  /* Projects */
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 28px; display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s;
-  }
-  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: 0.95rem; flex-grow: 1; margin-bottom: 16px; }
-  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .card .tag { font-size: 0.78rem; color: var(--text); background: var(--surface-2); padding: 4px 10px; border-radius: 6px; }
-  .card .status { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
-  .card a.link { font-weight: 600; font-size: 0.95rem; }
+    a:hover {
+      text-decoration: underline;
+    }
 
-  /* Contact */
-  .contact-box {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-    padding: 48px; text-align: center;
-  }
-  .contact-box p { color: var(--muted); max-width: 520px; margin: 0 auto 28px; }
-  .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .contact-links .btn { margin: 0; }
-  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  @media (max-width: 800px) {
-    .hero-grid, .about-grid { grid-template-columns: 1fr; }
-    .photo { order: -1; max-width: 220px; }
-    .nav-links { gap: 14px; }
-    .nav-links li:nth-child(n+4) { display: none; }
-    section { padding: 72px 0; }
-    .contact-box { padding: 32px 20px; }
-  }
-</style>
+    section {
+      padding: 96px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 40px;
+      max-width: 640px;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 64px;
+      height: 34px;
+      flex-shrink: 0;
+      margin-left: 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .theme-toggle .knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    html[data-theme="light"] .theme-toggle .knob {
+      transform: translateX(30px);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      border-top: none;
+      padding-top: 120px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      margin: 12px 0 8px;
+    }
+
+    .hero .role {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero p.intro {
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      margin-right: 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04110f;
+    }
+
+    .btn-primary:hover {
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 340px;
+      justify-self: center;
+      border-radius: 24px;
+      border: 2px dashed var(--accent);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 24px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+
+    .about-grid p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .facts {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .facts h3 {
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .facts ul {
+      list-style: none;
+    }
+
+    .facts li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .facts li:last-child {
+      border-bottom: none;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Experience */
+    .timeline {
+      border-left: 2px solid var(--border);
+      padding-left: 28px;
+      margin-left: 8px;
+    }
+
+    .job {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .job::before {
+      content: "";
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+
+    .job h3 {
+      font-size: 1.2rem;
+    }
+
+    .job .meta {
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .job ul {
+      color: var(--muted);
+      padding-left: 20px;
+    }
+
+    .job li {
+      margin-bottom: 6px;
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+      margin-bottom: 16px;
+    }
+
+    .card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .card .tag {
+      font-size: 0.78rem;
+      color: var(--text);
+      background: var(--surface-2);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card .status {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card a.link {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .contact-links .btn {
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo {
+        order: -1;
+        max-width: 220px;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links li:nth-child(n+4) {
+        display: none;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .contact-box {
+        padding: 32px 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav>
-  <div class="container">
-    <div class="logo">Salman<span>.</span></div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" title="Toggle light / dark mode">
-      <span class="knob">🌙</span>
-    </button>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">Hello, I'm</div>
-      <h1>Salman Khan</h1>
-      <div class="role">Aspiring Software Developer | Fintech &amp; Payment Systems</div>
-      <p class="intro">
-        I work on payment infrastructure: POS and EDC terminals, ISO 8583 messaging, and API integrations
-        with banks and payment partners. I'm an MCA final-year student looking for a developer role where I can
-        build reliable, secure payment software.
-      </p>
-      <a class="btn btn-primary" href="#projects">View my work</a>
-      <a class="btn btn-outline" href="#contact">Get in touch</a>
+  <nav>
+    <div class="container">
+      <div class="logo">Salman<span>.</span></div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" title="Toggle light / dark mode">
+        <span class="knob">🌙</span>
+      </button>
     </div>
-    <div class="photo">Photo placeholder<br>(replace with your image)</div>
-  </div>
-</header>
+  </nav>
 
-<section id="about">
-  <div class="container">
-    <div class="eyebrow">About</div>
-    <h2>Who I am</h2>
-    <p class="section-sub">A developer grounded in real payment operations, with a growing focus on building software.</p>
-    <div class="about-grid">
+  <header class="hero">
+    <div class="container hero-grid">
       <div>
-        <p>
-          I am an MCA final-year student working at a fintech company that provides payment solutions to major
-          banks including HDFC, AXIS, SBI, and AMEX, and works in partnership with Pine Labs, Paytm, and MobiKwik.
+        <div class="eyebrow">Hello, I'm</div>
+        <h1>Salman Khan</h1>
+        <div class="role">Aspiring Software Developer | Fintech &amp; Payment Systems</div>
+        <p class="intro">
+          I work on payment infrastructure: POS and EDC terminals, ISO 8583 messaging, and API integrations
+          with banks and payment partners. I'm an MCA final-year student looking for a developer role where I can
+          build reliable, secure payment software.
         </p>
-        <p>
-          My day-to-day work covers payment systems, POS environments, UAT, and API integration, so I understand
-          how a transaction moves from the merchant's device to the processor and back. That operational view
-          shapes how I write code.
-        </p>
-        <p>
-          Outside of work I build projects to sharpen my skills, currently an ECR-EDC simulator in C++ and Qt
-          that models the sale flow between a point-of-sale app and an EDC terminal.
-        </p>
-        <div class="chips">
-          <span class="chip">ISO 8583</span>
-          <span class="chip">EMV</span>
-          <span class="chip">POS / EDC</span>
-          <span class="chip">API Integration</span>
-          <span class="chip">UAT</span>
-          <span class="chip">C++ / Qt</span>
-          <span class="chip">Payment Systems</span>
+        <a class="btn btn-primary" href="#projects">View my work</a>
+        <a class="btn btn-outline" href="#contact">Get in touch</a>
+        <a class="btn btn-outline" href="./assets/resume.pdf">Resume</a>
+      </div>
+      <div class="photo" style="padding:0;border:none;overflow:hidden;">
+        <img src="./assets/img/sallu2.jpg" alt="Salman Khan"
+          style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <div class="eyebrow">About</div>
+      <h2>Who I am</h2>
+      <p class="section-sub">A developer grounded in real payment operations, with a growing focus on building software.
+      </p>
+      <div class="about-grid">
+        <div>
+          <p>
+            I am an MCA final-year student working at a fintech company that provides payment solutions to major
+            banks including HDFC, AXIS, SBI, and AMEX, and works in partnership with Pine Labs, Paytm, and MobiKwik.
+          </p>
+          <p>
+            My day-to-day work covers payment systems, POS environments, UAT, and API integration, so I understand
+            how a transaction moves from the merchant's device to the processor and back. That operational view
+            shapes how I write code.
+          </p>
+          <p>
+            Outside of work I build projects to sharpen my skills, currently an ECR-EDC simulator in C++ and Qt
+            that models the sale flow between a point-of-sale app and an EDC terminal.
+          </p>
+          <div class="chips">
+            <span class="chip">ISO 8583</span>
+            <span class="chip">EMV</span>
+            <span class="chip">POS / EDC</span>
+            <span class="chip">API Integration</span>
+            <span class="chip">UAT</span>
+            <span class="chip">C++ / Qt</span>
+            <span class="chip">Payment Systems</span>
+          </div>
+        </div>
+        <aside class="facts">
+          <h3>Quick facts</h3>
+          <ul>
+            <li>MCA, final year</li>
+            <li>9 months in fintech support</li>
+            <li>Focus: payment infrastructure</li>
+            <li>Open to software developer roles</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've worked</h2>
+      <p class="section-sub">Hands-on experience supporting live payment systems.</p>
+      <div class="timeline">
+        <div class="job">
+          <h3>Technical Support Executive</h3>
+          <div class="meta">Bonushub Digital Solution Pvt. Ltd., Noida &nbsp;|&nbsp; Mar 2026 – Present</div>
+          <ul>
+            <li>Resolve about 15 POS and payment technical issues daily for merchants, including blocked traffic from
+              non-whitelisted IPs, wrong payloads, incorrect API endpoints, misconfigured API keys, expired auth tokens,
+              and payload encryption errors, maintaining a 95% success ratio.</li>
+            <li>Guide merchant developers to correct billing software for REST API integration, covering request
+              formation, authentication, and response parsing.</li>
+            <li>Lead integration sessions on request initiation, mandatory fields, and response handling; escalate
+              development-level defects with detailed technical context.</li>
+            <li>Run UAT with merchants before go-live, starting with integration testing and then having them test all
+              APIs and scenarios, including failed and cancelled payments, across 30+ test cycles.</li>
+            <li>Onboard 20+ merchants, test new APIs in Postman, and track operational data in Microsoft Excel.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>Backend Developer Intern</h3>
+          <div class="meta">Grupverse (Remote), Assam &nbsp;|&nbsp; Jun 2025 – Dec 2025</div>
+          <ul>
+            <li>Developed and maintained 10+ RESTful API endpoints using Node.js and Express.js.</li>
+            <li>Implemented authentication, authorization, and application security measures, and integrated payment
+              gateway functionality.</li>
+            <li>Managed database operations with MongoDB, and used Git/GitHub for version control and Postman for API
+              testing.</li>
+          </ul>
         </div>
       </div>
-      <aside class="facts">
-        <h3>Quick facts</h3>
-        <ul>
-          <li>MCA, final year</li>
-          <li>9 months in fintech support</li>
-          <li>Focus: payment infrastructure</li>
-          <li>Open to software developer roles</li>
-        </ul>
-      </aside>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="experience">
-  <div class="container">
-    <div class="eyebrow">Experience</div>
-    <h2>Where I've worked</h2>
-    <p class="section-sub">Hands-on experience supporting live payment systems.</p>
-    <div class="timeline">
-      <div class="job">
-        <h3>Technical Support Executive</h3>
-        <div class="meta">Bonushub Digital Solution Pvt. Ltd., Noida &nbsp;|&nbsp; Mar 2026 – Present</div>
-        <ul>
-          <li>Resolve about 15 POS and payment technical issues daily for merchants, including blocked traffic from non-whitelisted IPs, wrong payloads, incorrect API endpoints, misconfigured API keys, expired auth tokens, and payload encryption errors, maintaining a 95% success ratio.</li>
-          <li>Guide merchant developers to correct billing software for REST API integration, covering request formation, authentication, and response parsing.</li>
-          <li>Lead integration sessions on request initiation, mandatory fields, and response handling; escalate development-level defects with detailed technical context.</li>
-          <li>Run UAT with merchants before go-live, starting with integration testing and then having them test all APIs and scenarios, including failed and cancelled payments, across 30+ test cycles.</li>
-          <li>Onboard 20+ merchants, test new APIs in Postman, and track operational data in Microsoft Excel.</li>
-        </ul>
-      </div>
-      <div class="job">
-        <h3>Backend Developer Intern</h3>
-        <div class="meta">Grupverse (Remote), Assam &nbsp;|&nbsp; Jun 2025 – Dec 2025</div>
-        <ul>
-          <li>Developed and maintained 10+ RESTful API endpoints using Node.js and Express.js.</li>
-          <li>Implemented authentication, authorization, and application security measures, and integrated payment gateway functionality.</li>
-          <li>Managed database operations with MongoDB, and used Git/GitHub for version control and Postman for API testing.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="container">
-    <div class="eyebrow">Projects</div>
-    <h2>Things I've built</h2>
-    <p class="section-sub">From early games to payment simulation, here's how my skills have grown.</p>
-    <div class="projects">
-      <article class="card">
-        <div class="status">In progress</div>
-        <h3>ECR-EDC Simulator</h3>
-        <p>A virtual simulation of the ECR-to-EDC sale flow on a Windows PC, with separate ECR and EDC applications and per-TID approve and cancel handling.</p>
-        <div class="tags"><span class="tag">C++</span><span class="tag">Qt</span><span class="tag">ISO 8583</span></div>
-        <a class="link" href="#">View on GitHub &rarr;</a>
-      </article>
-      <article class="card">
-        <div class="status">Completed</div>
-        <h3>Online Banking System</h3>
-        <p>A learning project modelling core online banking operations, built to understand account flows and transaction logic.</p>
-        <div class="tags"><span class="tag">Banking Logic</span><span class="tag">Learning Project</span></div>
-        <a class="link" href="#">View project &rarr;</a>
-      </article>
-      <article class="card">
-        <div class="status">Completed</div>
-        <h3>Snake Game</h3>
-        <p>A classic snake game built during BCA, covering game loops, input handling, and collision logic.</p>
-        <div class="tags"><span class="tag">Game Development</span><span class="tag">BCA Project</span></div>
-        <a class="link" href="#">View project &rarr;</a>
-      </article>
-      <article class="card">
-        <div class="status">Completed</div>
-        <h3>Number Shifting Game</h3>
-        <p>A logic-based puzzle game built during BCA to practise algorithms and program control flow.</p>
-        <div class="tags"><span class="tag">Logic</span><span class="tag">BCA Project</span></div>
-        <a class="link" href="#">View project &rarr;</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="container">
-    <div class="eyebrow">Skills</div>
-    <h2>What I work with</h2>
-    <p class="section-sub">Listed roughly from the tools and skills I use most day to day to the ones I use less often.</p>
-    <div class="chips">
-      <span class="chip">POS &amp; EDC Terminals</span>
-      <span class="chip">ISO 8583</span>
-      <span class="chip">REST API Integration</span>
-      <span class="chip">UAT Payment Testing</span>
-      <span class="chip">Postman</span>
-      <span class="chip">C++ (OOP)</span>
-      <span class="chip">Debugging (GDB)</span>
-      <span class="chip">Data Structures &amp; Algorithms</span>
-      <span class="chip">Git &amp; GitHub</span>
-      <span class="chip">Linux</span>
-      <span class="chip">Qt</span>
-      <span class="chip">EMV / TLV</span>
-      <span class="chip">Node.js &amp; Express.js</span>
-      <span class="chip">MongoDB</span>
-      <span class="chip">MySQL / SQL</span>
-      <span class="chip">Microsoft Excel</span>
-      <span class="chip">C</span>
-      <span class="chip">Python</span>
-      <span class="chip">JavaScript</span>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="container">
-    <div class="eyebrow">Education</div>
-    <h2>Academic background</h2>
-    <p class="section-sub">Certifications: C/C++ &amp; DSA (PWSkills), Full Stack Web Development (INEURON), DCA (IIT).</p>
-    <div class="timeline">
-      <div class="job">
-        <h3>Master of Computer Applications (MCA)</h3>
-        <div class="meta">Lingaya's Vidyapeeth &nbsp;|&nbsp; Pursuing</div>
-      </div>
-      <div class="job">
-        <h3>Bachelor of Computer Applications (BCA)</h3>
-        <div class="meta">IGNOU, New Delhi</div>
-      </div>
-      <div class="job">
-        <h3>Senior Secondary (CBSE)</h3>
-        <div class="meta">Raj Modern Public School, New Delhi</div>
+  <section id="projects">
+    <div class="container">
+      <div class="eyebrow">Projects</div>
+      <h2>Things I've built</h2>
+      <p class="section-sub">From early games to payment simulation, here's how my skills have grown.</p>
+      <div class="projects">
+        <article class="card">
+          <div class="status">In progress</div>
+          <h3>ECR-EDC Simulator</h3>
+          <p>A virtual simulation of the ECR-to-EDC sale flow on a Windows PC, with separate ECR and EDC applications
+            and per-TID approve and cancel handling.</p>
+          <div class="tags"><span class="tag">C++</span><span class="tag">Qt</span><span class="tag">ISO 8583</span>
+          </div>
+          <a class="link" href="#">View on GitHub &rarr;</a>
+        </article>
+        <article class="card">
+          <div class="status">Completed</div>
+          <h3>Online Banking System</h3>
+          <p>A learning project modelling core online banking operations, built to understand account flows and
+            transaction logic.</p>
+          <div class="tags"><span class="tag">Banking Logic</span><span class="tag">Learning Project</span></div>
+          <a class="link" href="#">View project &rarr;</a>
+        </article>
+        <article class="card">
+          <div class="status">Completed</div>
+          <h3>Snake Game</h3>
+          <p>A classic snake game built during BCA, covering game loops, input handling, and collision logic.</p>
+          <div class="tags"><span class="tag">Game Development</span><span class="tag">BCA Project</span></div>
+          <a class="link" href="#">View project &rarr;</a>
+        </article>
+        <article class="card">
+          <div class="status">Completed</div>
+          <h3>Number Shifting Game</h3>
+          <p>A logic-based puzzle game built during BCA to practise algorithms and program control flow.</p>
+          <div class="tags"><span class="tag">Logic</span><span class="tag">BCA Project</span></div>
+          <a class="link" href="#">View project &rarr;</a>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact">
-  <div class="container">
-    <div class="contact-box">
-      <div class="eyebrow">Contact</div>
-      <h2>Let's connect</h2>
-      <p>I'm open to software developer roles in fintech and payments. Reach out and I'll get back to you soon.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:your.email@example.com">Email me</a>
-        <a class="btn btn-outline" href="#">LinkedIn</a>
-        <a class="btn btn-outline" href="#">GitHub</a>
-        <a class="btn btn-outline" href="#">Resume</a>
-        <a class="btn btn-outline" href="#">LeetCode</a>
-        <a class="btn btn-outline" href="#">Instagram</a>
-        <a class="btn btn-outline" href="#">X</a>
+  <section id="skills">
+    <div class="container">
+      <div class="eyebrow">Skills</div>
+      <h2>What I work with</h2>
+      <p class="section-sub">Listed roughly from the tools and skills I use most day to day to the ones I use less
+        often.</p>
+      <div class="chips">
+        <span class="chip">POS &amp; EDC Terminals</span>
+        <span class="chip">ISO 8583</span>
+        <span class="chip">REST API Integration</span>
+        <span class="chip">UAT Payment Testing</span>
+        <span class="chip">Postman</span>
+        <span class="chip">C++ (OOP)</span>
+        <span class="chip">Debugging (GDB)</span>
+        <span class="chip">Data Structures &amp; Algorithms</span>
+        <span class="chip">Git &amp; GitHub</span>
+        <span class="chip">Linux</span>
+        <span class="chip">Qt</span>
+        <span class="chip">EMV / TLV</span>
+        <span class="chip">Node.js &amp; Express.js</span>
+        <span class="chip">MongoDB</span>
+        <span class="chip">MySQL / SQL</span>
+        <span class="chip">Microsoft Excel</span>
+        <span class="chip">C</span>
+        <span class="chip">Python</span>
+        <span class="chip">JavaScript</span>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="container">&copy; 2026 Salman Khan. Built with care.</div>
-</footer>
+  <section id="education">
+    <div class="container">
+      <div class="eyebrow">Education</div>
+      <h2>Academic background</h2>
+      <p class="section-sub">Certifications: C/C++ &amp; DSA (PWSkills), Full Stack Web Development (INEURON), DCA
+        (IIT).</p>
+      <div class="timeline">
+        <div class="job">
+          <h3>Master of Computer Applications (MCA)</h3>
+          <div class="meta">Lingaya's Vidyapeeth &nbsp;|&nbsp; Pursuing</div>
+        </div>
+        <div class="job">
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <div class="meta">IGNOU, New Delhi</div>
+        </div>
+        <div class="job">
+          <h3>Senior Secondary (CBSE)</h3>
+          <div class="meta">Raj Modern Public School, New Delhi</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<script>
-(function () {
-  var root = document.documentElement;
-  var btn = document.getElementById('themeToggle');
-  var knob = btn.querySelector('.knob');
-  function apply(mode) {
-    root.setAttribute('data-theme', mode);
-    knob.textContent = mode === 'light' ? '☀️' : '🌙';
-    btn.setAttribute('aria-label', mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('portfolio-theme'); } catch (e) {}
-  apply(saved === 'light' ? 'light' : 'dark');
-  btn.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    apply(next);
-    try { localStorage.setItem('portfolio-theme', next); } catch (e) {}
-  });
-})();
-</script>
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="eyebrow">Contact</div>
+        <h2>Let's connect</h2>
+        <p>I'm open to software developer roles in fintech and payments. Reach out and I'll get back to you soon.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:khansalman66498@gmail.com">Email me</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/salman-khan-221853192/" target="_blank"
+            rel="noopener">LinkedIn</a>
+          <a class="btn btn-outline" href="https://github.com/sallulearningtocode" target="_blank"
+            rel="noopener">GitHub</a>
+          <a class="btn btn-outline" href="https://leetcode.com/u/sallulearningtocode/" target="_blank"
+            rel="noopener">LeetCode</a>
+          <a class="btn btn-outline" href="https://www.hackerrank.com/profile/sallulearnscode" target="_blank"
+            rel="noopener">HackerRank</a>
+          <a class="btn btn-outline" href="https://www.instagram.com/salmankhansrklover" target="_blank"
+            rel="noopener">Instagram</a>
+          <a class="btn btn-outline" href="https://x.com/sallubhaiwrites" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">&copy; 2026 Salman Khan. Built with care.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('themeToggle');
+      var knob = btn.querySelector('.knob');
+      function apply(mode) {
+        root.setAttribute('data-theme', mode);
+        knob.textContent = mode === 'light' ? '☀️' : '🌙';
+        btn.setAttribute('aria-label', mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('portfolio-theme'); } catch (e) { }
+      apply(saved === 'light' ? 'light' : 'dark');
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        apply(next);
+        try { localStorage.setItem('portfolio-theme', next); } catch (e) { }
+      });
+    })();
+  </script>
 </body>
+
 </html>
