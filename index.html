@@ -561,7 +561,7 @@
           <h3>Quick facts</h3>
           <ul>
             <li>MCA, final year</li>
-            <li>9 months in fintech support</li>
+            <li><span id="dynamic-duration">March 2026</span> in Fintech Support</li>
             <li>Focus: payment infrastructure</li>
             <li>Open to software developer roles</li>
           </ul>
@@ -748,6 +748,39 @@
         try { localStorage.setItem('portfolio-theme', next); } catch (e) { }
       });
     })();
+
+    function updateDuration() {
+      const startYear = 2025;
+      const startMonth = 2; 
+
+      const currentDate = new Date();
+      const currentYear = currentDate.getFullYear();
+      const currentMonth = currentDate.getMonth();
+
+      let totalMonths = (currentYear - startYear) * 12 + (currentMonth - startMonth);
+
+      if (totalMonths < 0) {
+        totalMonths = 0;
+      }
+
+      const years = Math.floor(totalMonths / 12);
+      const months = totalMonths % 12;
+
+      let resultText = "";
+
+      if (years > 0 && months > 0) {
+        resultText = `${years} ${years === 1 ? "year" : "years"} ${months} ${months === 1 ? "month" : "months"}`;
+      } else if (years > 0 && months === 0) {
+        resultText = `${years} ${years === 1 ? "year" : "years"}`;
+      } else {
+        resultText = `${months}`; 
+      }
+
+      document.getElementById("dynamic-duration").textContent = resultText;
+    }
+
+    updateDuration();
+    
   </script>
 </body>
 
